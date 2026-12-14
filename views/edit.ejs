@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+
+<h1>일기 수정</h1>
+<%- include('partials/form', {
+  action: '/diaries/' + diary._id + '/edit',
+  submitLabel: '수정 완료',
+  cancelUrl: '/diaries/' + diary._id
+}) %>
+
+<%- include('partials/footer') %>

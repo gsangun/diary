@@ -1,0 +1,14 @@
+# 비밀 정보 - 절대 GitHub에 올리지 않기
+.env
+.env.*
+!.env.example
+
+# 패키지 폴더
+node_modules/
+
+# Vercel 로컬 설정
+.vercel
+
+# 기타
+npm-debug.log*
+.DS_Store

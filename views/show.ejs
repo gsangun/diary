@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<article class="card detail">
+  <div class="card-top">
+    <span class="mood"><%= diary.mood %></span>
+    <time>작성 <%= formatDate(diary.createdAt) %></time>
+  </div>
+  <h1><%= diary.title %></h1>
+  <%# white-space: pre-wrap 으로 줄바꿈을 그대로 보여줌 %>
+  <div class="content"><%= diary.content %></div>
+  <% if (diary.updatedAt - diary.createdAt > 1000) { %>
+    <p class="updated">마지막 수정 <%= formatDate(diary.updatedAt) %></p>
+  <% } %>
+</article>
+
+<div class="actions">
+  <a href="/" class="btn">목록</a>
+  <a href="/diaries/<%= diary._id %>/edit" class="btn btn-primary">수정</a>
+  <%# 삭제 전 확인 창: 취소를 누르면 전송되지 않음 %>
+  <form action="/diaries/<%= diary._id %>/delete" method="POST"
+        onsubmit="return confirm('정말 이 일기를 삭제할까요? 삭제하면 되돌릴 수 없습니다.');">
+    <button type="submit" class="btn btn-danger">삭제</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

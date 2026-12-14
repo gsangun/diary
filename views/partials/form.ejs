@@ -1,0 +1,28 @@
+<%# 작성·수정 화면이 함께 쓰는 입력 폼 %>
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(function (msg) { %><li><%= msg %></li><% }) %>
+  </ul>
+<% } %>
+
+<form action="<%= action %>" method="POST" class="diary-form">
+  <label for="title">제목</label>
+  <input type="text" id="title" name="title" maxlength="100" required
+         value="<%= diary.title || '' %>" placeholder="오늘의 제목">
+
+  <label for="mood">오늘의 기분</label>
+  <select id="mood" name="mood">
+    <% moods.forEach(function (m) { %>
+      <option value="<%= m %>" <%= (diary.mood || moods[1]) === m ? 'selected' : '' %>><%= m %></option>
+    <% }) %>
+  </select>
+
+  <label for="content">내용</label>
+  <textarea id="content" name="content" rows="12" required
+            placeholder="오늘 있었던 일을 적어 보세요"><%= diary.content || '' %></textarea>
+
+  <div class="actions">
+    <a href="<%= cancelUrl %>" class="btn">취소</a>
+    <button type="submit" class="btn btn-primary"><%= submitLabel %></button>
+  </div>
+</form>
